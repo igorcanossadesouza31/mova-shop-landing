@@ -43,6 +43,10 @@
   #cursor{position:absolute;left:0;top:0;width:56px;height:66px}
   #anel{position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid var(--roxo)}
   .limpeza{position:absolute;width:3px;background:var(--texto)}
+  #legenda{position:absolute;left:0;top:1500px;width:1080px;height:150px}
+  .lbloco{position:absolute;left:540px;top:0;transform:translateX(-50%);overflow:hidden;border-radius:22px}
+  .lfundo{position:relative;padding:16px 34px 20px;background:rgba(10,14,26,0.86);border:1px solid var(--linha);border-radius:22px;white-space:nowrap;font-size:66px;font-weight:700;letter-spacing:-0.025em;line-height:82px}
+  .lpal{display:inline-block;color:var(--texto)}
   #fio{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
 </style>
 </head>
@@ -53,9 +57,11 @@
   <svg id="fio" viewBox="0 0 1080 1920"><path id="fioPath" d="" fill="none" stroke="var(--roxo)" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle id="fioPonta" r="11" fill="var(--roxo)" cx="-50" cy="-50"/></svg>
   <div id="manchete"></div>
   <div id="fim"></div>
+  <div id="legenda"></div>
   <div id="anel"></div>
   <svg id="cursor" viewBox="0 0 44 52"><path d="M4 3 L4 41 L14 32 L21 47 L28 44 L21 29 L35 29 Z" fill="var(--roxo)" stroke="var(--fundo)" stroke-width="2.5" stroke-linejoin="round"/></svg>
 </div>
+<script src="legendas.js"></script>
 <script src="motor.js"></script>
 </body>
 </html>

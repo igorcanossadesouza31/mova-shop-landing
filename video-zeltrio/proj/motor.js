@@ -125,7 +125,7 @@ function novoAviso(x, y) {
 }
 const aviso1 = novoAviso(330, 880), aviso2 = novoAviso(360, 980);
 // balão da conversa que vira lead
-const balao = el(flutua, 'aviso', { left: px(140), top: px(1040), width: px(520), height: px(210) });
+const balao = el(flutua, 'aviso', { left: px(330), top: px(800), width: px(520), height: px(210) });
 el(balao, 'bola', { left: px(28), top: px(28), width: px(56), height: px(56), background: 'var(--painel3)' });
 el(balao, 'barra', { left: px(102), top: px(36), width: px(200), height: px(18), background: 'var(--esq)' });
 el(balao, 'barra', { left: px(102), top: px(66), width: px(130), height: px(12), background: 'var(--esq2)' });
@@ -142,7 +142,7 @@ const MANCHETES = [
   [['Cliente sem', 'resposta?'], 0.75, 3.85, 132],
   [['Responde', 'na hora.'], 5.0, 8.6, 132],
   [['Dia e', 'noite.'], 9.05, 11.1, 132],
-  [['Vendas', 'organizadas.'], 12.55, 19.7, 132],
+  [['Vendas', 'organizadas.'], 12.55, 19.2, 132],
   [['Atendimento +', 'vendas, juntos.'], 20.85, 23.85, 118],
 ];
 const mGrupos = MANCHETES.map(([linhas, t0, t1, tam]) => {
@@ -166,7 +166,7 @@ const fSub = el(fSubM, 'mpal', { fontSize: '84px', lineHeight: '104px', fontWeig
 const fBotM = el(fim, 'mascara', { left: px(72), top: px(1220), width: px(520), height: px(160) });
 const fBot = el(fBotM, 'botao', { left: 0, top: 0, width: px(480), height: px(136), borderRadius: '28px' });
 el(fBot, 'botaoRotulo', { fontSize: '50px', lineHeight: '136px' }, 'Saiba mais');
-const fFio = el(fim, 'hl', { left: px(72), top: px(1480), width: px(936), transformOrigin: '0 50%' });
+const fFio = el(fim, 'hl', { left: px(72), top: px(1430), width: px(936), transformOrigin: '0 50%' });
 
 const cursor = document.getElementById('cursor'), anel = document.getElementById('anel'), pontos = document.getElementById('pontos');
 const fioPath = document.getElementById('fioPath'), fioPonta = document.getElementById('fioPonta');
@@ -374,11 +374,33 @@ function render(t) {
   });
 }
 
+// ---------------------------------------------------------------- legendas (px da tela)
+const legenda = document.getElementById('legenda');
+const blocos = LEGENDAS.map(b => {
+  const bl = el(legenda, 'lbloco'); const fu = el(bl, 'lfundo');
+  const ps = b.w.map(([txt], k) => { const s = document.createElement('span'); s.className = 'lpal'; s.textContent = txt; fu.appendChild(s); if (k < b.w.length - 1) fu.appendChild(document.createTextNode(' ')); return s; });
+  return { bl, fu, ps, b };
+});
+function legendas(t) {
+  blocos.forEach(({ bl, fu, ps, b }) => {
+    const on = t >= b.t0 && t < b.t1;
+    bl.style.display = on ? 'block' : 'none';
+    if (!on) return;
+    fu.style.transform = `translateY(${(1 - seg(t, b.t0, 0.32)) * 100}px)`;
+    ps.forEach((s, k) => {
+      const [, a, z] = b.w[k];
+      const fala = t >= a - 0.03 && (k === b.w.length - 1 ? t < z + 0.25 : t < b.w[k + 1][1] - 0.03);
+      s.style.color = fala ? 'var(--roxo)' : (t < a ? 'rgba(232,236,246,0.62)' : 'var(--texto)');
+    });
+  });
+}
+
 // ---------------------------------------------------------------- relógio
 const rel = { t: 0 };
 const tl = gsap.timeline({ paused: true });
-tl.to(rel, { t: DUR, duration: DUR, ease: 'none', onUpdate: () => render(rel.t) }, 0);
+tl.to(rel, { t: DUR, duration: DUR, ease: 'none', onUpdate: () => { render(rel.t); legendas(rel.t); } }, 0);
 window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
-render(0);
-window.addEventListener('load', () => render(tl.time()));
-document.fonts.ready.then(() => render(tl.time()));
+const tudo = t => { render(t); legendas(t); };
+tudo(0);
+window.addEventListener('load', () => tudo(tl.time()));
+document.fonts.ready.then(() => tudo(tl.time()));
