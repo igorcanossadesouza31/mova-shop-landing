@@ -332,9 +332,9 @@
   },
   "renders": {
     "latest": {
-      "id": "0da388bd-ea23-4235-aa6d-55c66483f537",
-      "completedAt": 1795804957902,
-      "output": "/home/user/mova-shop-landing/video-zeltrio/out/v5-rascunho.mp4",
+      "id": "d0afc029-9806-4f9c-a6a8-3d3dea10bf7a",
+      "completedAt": 1795805412776,
+      "output": "/home/user/mova-shop-landing/video-zeltrio/out/v5-sem-som.mp4",
       "status": "completed",
       "revision": "5800766e-9f61-4f34-b364-b2ffa6355d98"
     },
