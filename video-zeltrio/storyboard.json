@@ -1,0 +1,42 @@
+{
+ "title": "Anúncio Zeltrio CRM + Atendia (Reels 30 s, com narração)",
+ "format": "9:16",
+ "seconds": 30,
+ "shots": [
+  {
+   "time": "0.0-4.4",
+   "graphic": "Caixa de conversas do WhatsApp com selos de não lidas subindo; manchete 'Cliente sem resposta?'",
+   "asset": {
+    "kind": "code"
+   }
+  },
+  {
+   "time": "4.4-11.8",
+   "graphic": "Conversa no Atendia; cursor clica 'Ligar IA'; respostas roxas da IA entram; câmera inclina; 'Responde na hora.' vira 'Dia e noite.'; aviso flutuante",
+   "asset": {
+    "kind": "code"
+   }
+  },
+  {
+   "time": "11.8-20.6",
+   "graphic": "Borda de limpeza troca para o funil do Zeltrio CRM; cursor arrasta um card de Proposta para Fechado; 'Vendas organizadas.'",
+   "asset": {
+    "kind": "code"
+   }
+  },
+  {
+   "time": "20.6-24.6",
+   "graphic": "Câmera recua e vira; um balão de conversa flutua e uma linha roxa o liga a um card novo do funil; 'Atendimento + vendas, juntos.'",
+   "asset": {
+    "kind": "code"
+   }
+  },
+  {
+   "time": "24.6-30.0",
+   "graphic": "App sai; logo Zeltrio, 'CRM + Atendia' e botão 'Saiba mais' clicado pelo cursor",
+   "asset": {
+    "kind": "code"
+   }
+  }
+ ]
+}

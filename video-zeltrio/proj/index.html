@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap">
+<script src="gsap.min.js"></script>
+<style>
+  /* Zeltrio: tema escuro do próprio CRM. Todas as cores saem daqui. Destaque único: roxo. */
+  :root { --fundo:#0A0E1A; --painel:#121929; --painel2:#172036; --painel3:#1E2843; --linha:#25304A; --texto:#E8ECF6; --apagado:#93A0BB;
+    --roxo:#8176FF; --marca:#5B4BF5; --esq:rgba(147,160,187,0.55); --esq2:rgba(147,160,187,0.26); --ponto:rgba(147,160,187,0.16);
+    --sombra:rgba(0,0,0,0.6); --tinta:rgba(10,14,26,0.42); }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--fundo)}
+  #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--fundo);font-family:'Inter',sans-serif;color:var(--texto)}
+  #pontos{position:absolute;left:-500px;top:-500px;width:2080px;height:2920px;background-image:radial-gradient(circle,var(--ponto) 1.5px,transparent 1.7px);background-size:44px 44px}
+  #palco{position:absolute;inset:0;perspective:2400px;perspective-origin:540px 1150px}
+  #app{position:absolute;left:0;top:0;width:1240px;height:1500px;border-radius:22px;background:var(--painel);border:1px solid var(--linha);overflow:hidden;transform-origin:620px 750px;box-shadow:0 70px 160px var(--sombra)}
+  #flutua{position:absolute;left:0;top:0;width:1240px;height:1500px;transform-origin:620px 750px;transform-style:preserve-3d}
+  .g{position:absolute;left:0;top:0;width:1240px;height:1500px}
+  .hl{position:absolute;height:1px;background:var(--linha)}
+  .vl{position:absolute;width:1px;background:var(--linha)}
+  .barra{position:absolute;border-radius:999px}
+  .mascara{position:absolute;overflow:hidden}
+  .titulo{position:absolute;left:0;top:0;font-size:52px;font-weight:600;letter-spacing:-0.03em;line-height:72px;white-space:nowrap}
+  .bola{position:absolute;border-radius:50%}
+  .selo{position:absolute;width:52px;height:52px;border-radius:50%;background:var(--roxo);color:#fff;font-size:24px;font-weight:700;line-height:52px;text-align:center;letter-spacing:-0.02em}
+  .bolha{position:absolute;border-radius:26px;overflow:hidden}
+  .botao{position:absolute;border-radius:16px;background:var(--roxo);overflow:hidden;transform-origin:50% 50%}
+  .botaoRotulo{position:absolute;left:0;top:0;width:100%;height:100%;text-align:center;color:#fff;font-weight:600;letter-spacing:-0.01em}
+  .botaoVisto{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+  .coluna{position:absolute;top:220px;width:336px;height:1240px;border-radius:20px;background:var(--painel2)}
+  .colRot{position:absolute;left:22px;top:22px;font-size:30px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap}
+  .colNum{position:absolute;top:22px;height:40px;min-width:48px;padding:0 12px;border-radius:999px;background:var(--painel3);color:var(--apagado);font-size:22px;font-weight:600;line-height:40px;text-align:center}
+  .card{position:absolute;width:300px;height:156px;border-radius:16px;background:var(--painel3);border:1px solid var(--linha);overflow:hidden}
+  .faixa{position:absolute;left:0;top:0;width:5px;height:100%;background:var(--roxo)}
+  .aviso{position:absolute;width:600px;height:140px;border-radius:20px;background:var(--painel2);border:1px solid var(--esq2);box-shadow:0 34px 90px var(--sombra)}
+  .avisoBola{position:absolute;left:34px;top:38px;width:64px;height:64px;border-radius:50%;background:var(--roxo);display:flex;align-items:center;justify-content:center}
+  #manchete{position:absolute;left:72px;top:150px;width:960px;font-weight:600;letter-spacing:-0.035em}
+  .mmask{position:absolute;left:0;overflow:hidden;width:1000px}
+  .mpal{position:absolute;left:0;top:0;white-space:nowrap}
+  #fim{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #cursor{position:absolute;left:0;top:0;width:56px;height:66px}
+  #anel{position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid var(--roxo)}
+  .limpeza{position:absolute;width:3px;background:var(--texto)}
+  #fio{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+  <div id="pontos"></div>
+  <div id="palco"><div id="app"></div><div id="flutua"></div></div>
+  <svg id="fio" viewBox="0 0 1080 1920"><path id="fioPath" d="" fill="none" stroke="var(--roxo)" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle id="fioPonta" r="11" fill="var(--roxo)" cx="-50" cy="-50"/></svg>
+  <div id="manchete"></div>
+  <div id="fim"></div>
+  <div id="anel"></div>
+  <svg id="cursor" viewBox="0 0 44 52"><path d="M4 3 L4 41 L14 32 L21 47 L28 44 L21 29 L35 29 Z" fill="var(--roxo)" stroke="var(--fundo)" stroke-width="2.5" stroke-linejoin="round"/></svg>
+</div>
+<script src="motor.js"></script>
+</body>
+</html>
